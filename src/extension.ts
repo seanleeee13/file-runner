@@ -37,11 +37,11 @@ export function activate(context: vscode.ExtensionContext) {
             const base = filePath.replace(ext, "");
             let compileCmd = "";
             let runCmd = "";
-            if (ext === ".cpp" || ext === ".c" || ext === ".ts" || ext == ".rs") {
-                const runDir = fs.mkdtempSync(path.join(os.tmpdir(), "vscode-cpp-" + 
-Math.random().toString(36).substring(2, 7))
-                );
-            } // 여기부터
+//             if (ext === ".cpp" || ext === ".c" || ext === ".ts" || ext == ".rs") {
+//                 const runDir = fs.mkdtempSync(path.join(os.tmpdir(), "vscode-cpp-" + 
+// Math.random().toString(36).substring(2, 7))
+//                 );
+//             } // 여기부터
             if (ext === ".cpp") {
                 runCmd = base + ".exe";
                 compileCmd = `g++ "${filePath}" -o "${runCmd}"`;
@@ -62,6 +62,11 @@ Math.random().toString(36).substring(2, 7))
             } else if (ext === ".rs") {
                 runCmd = base + ".exe";
                 compileCmd = `rustc "${base}.rs" -o "${base}"`
+            } else if (ext === ".kt") {
+                runCmd = `java -jar "${base}.jar"`;
+                compileCmd = `kotlinc "${base}.kt" -include-runtime -d "${base}.jar"`
+            } else if (ext === ".kts") {
+                runCmd = `kotlinc -script "${filePath}"`;
             } else {
                 vscode.window.showErrorMessage("Not an available file.");
                 return;
@@ -82,19 +87,27 @@ Math.random().toString(36).substring(2, 7))
                     return;
                 }
             }
+            if ((ext === ".kt") && fs.existsSync(base + ".jar")) {
+                try {
+                    fs.unlinkSync(base + ".jar");
+                } catch {
+                    vscode.window.showErrorMessage("Failed to delete existing jar file.");
+                    return;
+                }
+            }
             let terminal = vscode.window.terminals.find(
                 (t) => t.name === "File Runner"
             );
             if (!terminal) {
-                terminal = vscode.window.createTerminal("File Runner", "cmd");
+                terminal = vscode.window.createTerminal("File Runner", "pwsh");
             }
             terminal.show();
             if (ext === ".cpp" || ext === ".c" || ext === ".rs") {
                 terminal.sendText(`${compileCmd} && "${runCmd}"`);
-            } else if (ext === ".exe" || ext === ".bat" || ext === ".js" || ext === ".rb") {
+            } else if (ext === ".exe" || ext === ".bat" || ext === ".js" || ext === ".rb" || ext === ".kts") {
                 terminal.sendText(`${runCmd}`);
-            } else if (ext === ".ts") {
-                terminal.sendText(`${compileCmd} && ${runCmd}`)
+            } else if (ext === ".ts" || ext === ".kt") {
+                terminal.sendText(`${compileCmd} && ${runCmd}`);
             }
         }
     );

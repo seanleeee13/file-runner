@@ -1,4 +1,4 @@
-# c-cpp-runner README
+# Code Runner 0.1.0 README
 
 A simple runner extension.
 
@@ -12,3 +12,4 @@ Adds run button for various files.
 - js, ts (>=0.0.6) - node, tsc
 - ruby (>=0.0.7) - ruby
 - rust (>=0.0.8) - rustc, cargo
+- kotlin (>=0.1.0) - java, kotlinc

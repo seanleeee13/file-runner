@@ -2,9 +2,13 @@
   "name": "file-runner",
   "displayName": "File Runner",
   "description": "run various files",
-  "version": "0.0.901",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.106.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seanleeee13/file-runner.git"
   },
   "categories": [
     "Other"
@@ -39,7 +43,7 @@
         {
           "command": "file-runner.runFile-icon",
           "group": "navigation",
-          "when": "resourceExtname == .c || resourceExtname == .cpp || resourceExtname == .exe || resourceExtname == .bat || resourceExtname == .js || resourceExtname == .ts || resourceExtname == .rb || resourceExtname == .rs",
+          "when": "resourceExtname == .c || resourceExtname == .cpp || resourceExtname == .exe || resourceExtname == .bat || resourceExtname == .js || resourceExtname == .ts || resourceExtname == .rb || resourceExtname == .rs || resourceExtname == .kt || (resourceExtname == .kts && !(resourceFilename =~ /\\.gradle\\.kts$/))",
           "title": "Run File"
         },
         {
